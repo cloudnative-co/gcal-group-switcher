@@ -115,7 +115,7 @@ async function loadCalendars() {
       return;
     }
     
-    if (tabs[0].url && tabs[0].url.includes('calendar.google.com')) {
+    if (isGoogleCalendarUrl(tabs[0].url)) {
       try {
         // タブがまだ読み込み中の場合は少し待つ
         if (tabs[0].status !== 'complete') {
@@ -281,7 +281,7 @@ async function applyGroup(index) {
   
   // content.jsにメッセージを送信してカレンダーを切り替え
   const tabs = await chrome.tabs.query({active: true, currentWindow: true});
-  if (tabs[0].url.includes('calendar.google.com')) {
+  if (isGoogleCalendarUrl(tabs[0].url)) {
     try {
       const response = await chrome.tabs.sendMessage(tabs[0].id, {
         action: 'applyGroup',
@@ -436,7 +436,7 @@ function showMessage(text, type) {
 // 自分のカレンダーのみを表示
 async function showMyCalendarOnly() {
   const tabs = await chrome.tabs.query({active: true, currentWindow: true});
-  if (tabs[0].url.includes('calendar.google.com')) {
+  if (isGoogleCalendarUrl(tabs[0].url)) {
     try {
       const response = await chrome.tabs.sendMessage(tabs[0].id, {
         action: 'showMyCalendarOnly'
@@ -552,7 +552,7 @@ async function getDebugInfo() {
   try {
     const tabs = await chrome.tabs.query({active: true, currentWindow: true});
     
-    if (!tabs[0].url.includes('calendar.google.com')) {
+    if (!isGoogleCalendarUrl(tabs[0].url)) {
       return 'エラー: Googleカレンダーのページではありません';
     }
     
