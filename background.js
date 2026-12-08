@@ -1,6 +1,8 @@
 // バックグラウンドサービスワーカー
 // 拡張機能の安定性を向上させる
 
+importScripts('url-utils.js');
+
 // エラーログ管理
 const ErrorLogger = {
   // エラーログの最大保存数
@@ -88,7 +90,7 @@ function checkChromeError(context) {
 
 // タブの更新を監視
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-  if (changeInfo.status === 'complete' && tab.url && tab.url.includes('calendar.google.com')) {
+  if (changeInfo.status === 'complete' && isGoogleCalendarUrl(tab.url)) {
     // Googleカレンダーのページが完全に読み込まれた
     console.log('Googleカレンダーが読み込まれました');
   }

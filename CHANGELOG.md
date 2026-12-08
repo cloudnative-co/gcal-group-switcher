@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-08
+
+### Security
+- Googleカレンダーのページかどうかの判定を、URL の部分文字列検索（`includes('calendar.google.com')`）から URL 解析によるホスト名の完全一致に変更
+  - `https:` かつホスト名が `calendar.google.com` のときだけ対象とし、`https://evil.example/?calendar.google.com` や `https://calendar.google.com.evil.example/` などを除外
+  - 判定を `url-utils.js` の `isGoogleCalendarUrl()` にまとめ、background.js と popup.js から使用
+  - CodeQL `js/incomplete-url-substring-sanitization` の指摘への対応
+
 ## [1.2.0] - 2025-07-24
 
 ### Added
